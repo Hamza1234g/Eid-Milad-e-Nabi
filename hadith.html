@@ -1,0 +1,275 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hadith & Quotes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Sidebar Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background: rgba(0, 0, 0, 0.85);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: transform 0.3s ease-in-out;
+      transform: translateX(-100%);
+      z-index: 1000;
+    }
+    nav.active { transform: translateX(0); }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 18px;
+      display: block;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    nav a:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* Content */
+    .content {
+      margin-left: 0;
+      padding: 20px;
+      transition: margin-left 0.3s;
+    }
+
+    /* Hamburger button */
+    .menu-btn {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      width: 45px;
+      height: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px;
+      background: #333;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .menu-btn span {
+      height: 4px;
+      width: 100%;
+      background: white;
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+    .menu-btn.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+    .menu-btn.active span:nth-child(2) { opacity: 0; }
+    .menu-btn.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 999;
+      display: none;
+    }
+    .overlay.active { display: block; }
+
+    @media (min-width: 769px) {
+      nav { transform: translateX(0); }
+      .menu-btn, .overlay { display: none; }
+      .content { margin-left: 240px; }
+    }
+
+    /* WhatsApp Floating Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      cursor: pointer;
+      z-index: 1000;
+      transition: transform 0.3s ease-in-out;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #1ebd5a;
+    }
+    .whatsapp-float svg {
+      width: 35px;
+      height: 35px;
+      fill: white;
+    }
+    .whatsapp-tooltip {
+      position: absolute;
+      right: 70px;
+      background: rgba(0, 0, 0, 0.75);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(20px) translateY(-50%);
+      top: 50%;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition-delay: 0.3s;
+    }
+    .whatsapp-float:hover .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0) translateY(-50%);
+    }
+    @media (max-width: 768px) {
+      .whatsapp-tooltip {
+        opacity: 1;
+        transform: translateX(0) translateY(-50%);
+        right: 75px;
+      }
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .floating { animation: float 2s infinite; }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+  <!-- Sidebar Navigation -->
+  <nav id="sidebar">
+    <a href="index.html">Home</a>
+    <a href="makkah.html">Makkah</a>
+    <a href="madinah.html">Madinah</a>
+    <a href="calligraphy.html">Calligraphy</a>
+    <a href="nasheeds.html">Nasheeds</a>
+    <a href="seerah.html">Seerah</a>
+    <a href="hadith.html">Hadith</a>
+    <a href="dua.html">Duas</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- Hamburger Button -->
+  <div class="menu-btn" id="menu-btn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Page Content -->
+  <div class="content">
+    <header>
+      <h1>📜 Hadith & Sayings</h1>
+      <p>Wisdom from Prophet Muhammad ﷺ</p>
+    </header>
+
+    <!-- Table of Contents -->
+    <section class="toc" id="top">
+      <h2>📌 Categories</h2>
+      <ul>
+        <li><a href="#manners">🌸 Good Manners</a></li>
+        <li><a href="#patience">💪 Patience & Strength</a></li>
+        <li><a href="#knowledge">📖 Knowledge</a></li>
+        <li><a href="#charity">🤲 Charity & Kindness</a></li>
+      </ul>
+    </section>
+
+    <!-- Hadith Categories -->
+    <section class="hadith-list">
+
+      <h2 id="manners">🌸 Good Manners</h2>
+      <blockquote>
+        <p>"The best among you are those who have the best manners and character."</p>
+        <cite>— Prophet Muhammad ﷺ</cite>
+      </blockquote>
+      <blockquote>
+        <p>"None of you truly believes until he loves for his brother what he loves for himself."</p>
+        <cite>— Prophet Muhammad ﷺ</cite>
+      </blockquote>
+      <blockquote>
+        <p>"Smiling at your brother is an act of charity."</p>
+        <cite>— Prophet Muhammad ﷺ</cite>
+      </blockquote>
+      <p><a href="#top">⬆️ Back to Top</a></p>
+
+      <h2 id="patience">💪 Patience & Strength</h2>
+      <blockquote>
+        <p>"The strong person is not the one who overcomes others, but the one who controls himself in anger."</p>
+        <cite>— Prophet Muhammad ﷺ</cite>
+      </blockquote>
+      <blockquote>
+        <p>"Make things easy and do not make them difficult, cheer the people up and do not drive them away."</p>
+        <cite>— Prophet Muhammad ﷺ</cite>
+      </blockquote>
+      <p><a href="#top">⬆️ Back to Top</a></p>
+
+      <h2 id="knowledge">📖 Knowledge</h2>
+      <blockquote>
+        <p>"Seek knowledge from the cradle to the grave."</p>
+        <cite>— Prophet Muhammad ﷺ</cite>
+      </blockquote>
+      <blockquote>
+        <p>"The best of you are those who learn the Qur’an and teach it."</p>
+        <cite>— Prophet Muhammad ﷺ</cite>
+      </blockquote>
+      <p><a href="#top">⬆️ Back to Top</a></p>
+
+      <h2 id="charity">🤲 Charity & Kindness</h2>
+      <blockquote>
+        <p>"Feed the hungry, visit the sick, and free the captives."</p>
+        <cite>— Prophet Muhammad ﷺ</cite>
+      </blockquote>
+      <p><a href="#top">⬆️ Back to Top</a></p>
+
+    </section>
+
+    <footer>
+      <p>✨ May these words inspire us to be better Muslims ✨</p>
+    </footer>
+  </div>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/923244941608" class="whatsapp-float floating" target="_blank">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+      <path d="M16.001 3.2c-7.065 0-12.8 5.735-12.8 12.8 0 2.258.597 4.461 1.726 6.4L3.2 28.8l6.665-1.733c1.873 1.024 3.99 1.566 6.136 1.566h.001c7.065 0 12.8-5.735 12.8-12.8s-5.735-12.8-12.8-12.8zm0 23.04h-.001c-1.906 0-3.77-.512-5.393-1.482l-.386-.229-3.957 1.029 1.056-3.86-.251-.397c-1.067-1.687-1.63-3.634-1.63-5.66 0-5.828 4.743-10.56 10.561-10.56 2.822 0 5.474 1.1 7.482 3.098a10.54 10.54 0 0 1 3.078 7.462c0 5.828-4.743 10.56-10.56 10.56zm5.804-7.93c-.317-.159-1.873-.922-2.164-1.027-.29-.106-.502-.159-.714.159-.21.317-.819 1.027-1.004 1.24-.185.212-.37.239-.687.08-.317-.16-1.338-.493-2.55-1.573-.943-.84-1.58-1.878-1.765-2.195-.185-.317-.02-.489.139-.648.143-.143.317-.37.476-.555.159-.185.212-.317.317-.529.106-.212.053-.397-.027-.555-.08-.159-.714-1.727-.979-2.364-.258-.619-.52-.535-.714-.545-.185-.009-.397-.011-.609-.011a1.171 1.171 0 0 0-.849.396c-.29.317-1.112 1.085-1.112 2.651s1.139 3.074 1.297 3.29c.159.212 2.239 3.422 5.426 4.799.759.328 1.351.525 1.813.672.762.243 1.456.209 2.004.127.611-.091 1.873-.765 2.137-1.503.264-.738.264-1.37.185-1.503-.08-.133-.29-.212-.606-.37z"/>
+    </svg>
+    <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+  </a>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("active");
+      document.getElementById("menu-btn").classList.toggle("active");
+      document.getElementById("overlay").classList.toggle("active");
+    }
+    function closeMenu() {
+      document.getElementById("sidebar").classList.remove("active");
+      document.getElementById("menu-btn").classList.remove("active");
+      document.getElementById("overlay").classList.remove("active");
+    }
+  </script>
+</body>
+</html>

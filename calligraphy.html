@@ -1,0 +1,238 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Islamic Calligraphy</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Sidebar Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background: rgba(0, 0, 0, 0.85);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: transform 0.3s ease-in-out;
+      transform: translateX(-100%);
+      z-index: 1000;
+    }
+    nav.active {
+      transform: translateX(0);
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 18px;
+      display: block;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main content */
+    .content {
+      margin-left: 0;
+      padding: 20px;
+      transition: margin-left 0.3s;
+    }
+
+    /* Hamburger button at top-left */
+    .menu-btn {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      width: 45px;
+      height: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px;
+      background: #333;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .menu-btn span {
+      height: 4px;
+      width: 100%;
+      background: white;
+      border-radius: 3px;
+      transition: 0.3s;
+    }
+    .menu-btn.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+    .menu-btn.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-btn.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 999;
+      display: none;
+    }
+    .overlay.active {
+      display: block;
+    }
+
+    @media (min-width: 769px) {
+      nav {
+        transform: translateX(0);
+      }
+      .menu-btn, .overlay {
+        display: none;
+      }
+      .content {
+        margin-left: 240px;
+      }
+    }
+
+    /* Gallery grid */
+    .gallery.grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+    .lightbox.close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <!-- Overlay -->
+  <div id="overlay" class="overlay" onclick="closeMenu()"></div>
+
+  <!-- Sidebar Navigation -->
+  <nav id="sidebar">
+    <a href="index.html">Home</a>
+    <a href="makkah.html">Makkah</a>
+    <a href="madinah.html">Madinah</a>
+    <a href="calligraphy.html">Calligraphy</a>
+    <a href="nasheeds.html">Nasheeds</a>
+    <a href="seerah.html">Seerah</a>
+    <a href="hadith.html">Hadith</a>
+    <a href="dua.html">Duas</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <!-- Hamburger Button -->
+  <div class="menu-btn" id="menu-btn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Page Content -->
+  <div class="content">
+    <header>
+      <h1>🖋️ Islamic Calligraphy</h1>
+    </header>
+
+    <section>
+      <p>
+        Islamic calligraphy reflects the beauty of Quranic verses, 
+        the Names of Allah, and Prophet Muhammad ﷺ.
+      </p>
+      <div class="gallery grid">
+        <img src="Allah.jpg" alt="Allah Calligraphy" onclick="openLightbox(this.src)">
+        <img src="Muhammad.jpg" alt="Prophet Muhammad ﷺ Calligraphy" onclick="openLightbox(this.src)">
+        <img src="Allah Names.jpg" alt="Asma-ul-Husna" onclick="openLightbox(this.src)">
+        <img src="Bismillah.jpg" alt="Bismillah Calligraphy" onclick="openLightbox(this.src)">
+      </div>
+    </section>
+
+    <footer>
+      <p>✨ May this art remind us of Allah and His Messenger ﷺ ✨</p>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close">&times;</span>
+    <img id="lightbox-img" src="">
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("active");
+      document.getElementById("menu-btn").classList.toggle("active");
+      document.getElementById("overlay").classList.toggle("active");
+    }
+    function closeMenu() {
+      document.getElementById("sidebar").classList.remove("active");
+      document.getElementById("menu-btn").classList.remove("active");
+      document.getElementById("overlay").classList.remove("active");
+    }
+
+    // Lightbox
+    function openLightbox(src) {
+      document.getElementById("lightbox").style.display = "flex";
+      document.getElementById("lightbox-img").src = src;
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+  </script>
+</body>
+</html>
